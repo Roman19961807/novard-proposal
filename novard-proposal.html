@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Коммерческое предложение — ГК «Новард»</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --fd:'Cormorant Garamond','Georgia',serif;
+      --fb:'Satoshi','Inter',sans-serif;
+      --xs:clamp(.75rem,.7rem + .25vw,.875rem);
+      --sm:clamp(.875rem,.8rem + .35vw,1rem);
+      --base:clamp(1rem,.95rem + .25vw,1.125rem);
+      --lg:clamp(1.125rem,1rem + .75vw,1.5rem);
+      --xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);
+      --2xl:clamp(2rem,1.2rem + 2.5vw,3.5rem);
+      --3xl:clamp(2.5rem,1rem + 4vw,5rem);
+      --hero:clamp(3rem,.5rem + 7vw,7.5rem);
+      --s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.25rem;--s6:1.5rem;
+      --s8:2rem;--s10:2.5rem;--s12:3rem;--s16:4rem;--s20:5rem;--s24:6rem;
+      --bg:#f8f6f0;--surf:#faf9f5;--surf2:#fcfbf8;--surfo:#f2ede4;
+      --div:#e2d9cb;--bdr:#d4c9b8;
+      --txt:#1a1610;--muted:#6b5f4e;--faint:#b3a590;--inv:#f8f6f0;
+      --gold:#b8860b;--goldh:#9a6e09;--goldhi:#f0e4c4;
+      --navy:#0d1b2a;--navym:#1e344f;
+      --rsm:.25rem;--rmd:.5rem;--rlg:.75rem;--rxl:1rem;--r2xl:1.5rem;--rfull:9999px;
+      --tr:200ms cubic-bezier(.16,1,.3,1);
+      --sh-sm:0 1px 3px rgba(26,22,16,.08);
+      --sh-md:0 4px 16px rgba(26,22,16,.10);
+      --sh-lg:0 12px 40px rgba(26,22,16,.14);
+      --cw:920px;--cww:1160px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+    body{font-family:var(--fb);font-size:var(--base);color:var(--txt);background:var(--bg);line-height:1.65;overflow-x:hidden;}
+    img,svg{display:block;max-width:100%;}
+    h1,h2,h3,h4{line-height:1.15;}
+    a{color:inherit;text-decoration:none;}
+    ::selection{background:rgba(184,134,11,.2);}
+
+    .ctr{max-width:var(--cw);margin-inline:auto;padding-inline:var(--s6);}
+    .ctrw{max-width:var(--cww);margin-inline:auto;padding-inline:var(--s6);}
+
+    .fade-in{opacity:1;}
+    @supports(animation-timeline:scroll()){
+      .fade-in{opacity:0;animation:rfade linear both;animation-timeline:view();animation-range:entry 0% entry 75%;}
+    }
+    @keyframes rfade{to{opacity:1;}}
+
+    /* HEADER */
+    .hdr{position:fixed;top:0;left:0;right:0;z-index:100;padding:var(--s4) 0;transition:background var(--tr),box-shadow var(--tr);}
+    .hdr.on{background:rgba(248,246,240,.96);backdrop-filter:blur(12px);box-shadow:var(--sh-sm);}
+    .hi{display:flex;align-items:center;justify-content:space-between;max-width:var(--cww);margin-inline:auto;padding-inline:var(--s6);}
+    .logo{display:flex;align-items:center;gap:var(--s3);font-family:var(--fd);font-size:var(--lg);font-weight:600;letter-spacing:.03em;color:var(--navy);}
+    .nav{display:flex;gap:var(--s6);}
+    .nav a{font-size:var(--sm);font-weight:500;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;transition:color var(--tr);}
+    .nav a:hover{color:var(--gold);}
+    .ncta{font-size:var(--sm);font-weight:600;letter-spacing:.04em;padding:var(--s2) var(--s5);border-radius:var(--rfull);background:var(--navy);color:var(--inv);transition:background var(--tr),transform var(--tr);}
+    .ncta:hover{background:var(--navym);transform:translateY(-1px);}
+
+    /* HERO */
+    .hero{position:relative;min-height:100svh;display:flex;align-items:center;background:var(--navy);overflow:hidden;}
+    .hbg{position:absolute;inset:0;background-image:url('https://user-gen-media-assets.s3.amazonaws.com/seedream_images/51f13f17-d743-4464-91a1-252e59019e08.png');background-size:cover;background-position:center;opacity:.4;}
+    .hgr{position:absolute;inset:0;background:linear-gradient(135deg,rgba(13,27,42,.9) 0%,rgba(13,27,42,.35) 65%,rgba(184,134,11,.1) 100%);}
+    .hc{position:relative;z-index:2;max-width:var(--cww);margin-inline:auto;padding:var(--s24) var(--s6) var(--s20);}
+    .eyebrow{display:inline-flex;align-items:center;gap:var(--s2);font-size:var(--xs);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:var(--s6);}
+    .eyebrow::before{content:'';width:32px;height:1px;background:var(--gold);}
+    .htitle{font-family:var(--fd);font-size:var(--hero);font-weight:400;color:#f5f0e8;line-height:1;max-width:14ch;margin-bottom:var(--s8);}
+    .htitle em{font-style:italic;color:var(--gold);}
+    .hsub{font-size:var(--lg);color:rgba(245,240,232,.72);max-width:52ch;line-height:1.6;margin-bottom:var(--s10);font-weight:300;}
+    .hbtn{display:flex;gap:var(--s4);flex-wrap:wrap;}
+    .bp{display:inline-flex;align-items:center;gap:var(--s2);padding:var(--s4) var(--s8);border-radius:var(--rfull);background:var(--gold);color:#fff;font-size:var(--sm);font-weight:700;letter-spacing:.05em;text-transform:uppercase;transition:background var(--tr),transform var(--tr),box-shadow var(--tr);}
+    .bp:hover{background:var(--goldh);transform:translateY(-2px);box-shadow:0 8px 24px rgba(184,134,11,.4);}
+    .bo{display:inline-flex;align-items:center;gap:var(--s2);padding:var(--s4) var(--s8);border-radius:var(--rfull);border:1px solid rgba(245,240,232,.35);color:rgba(245,240,232,.9);font-size:var(--sm);font-weight:500;letter-spacing:.05em;text-transform:uppercase;transition:border-color var(--tr),background var(--tr);}
+    .bo:hover{border-color:rgba(245,240,232,.7);background:rgba(245,240,232,.08);}
+    .hstats{display:flex;gap:var(--s10);margin-top:clamp(var(--s10),4vw,var(--s16));}
+    .hsn{font-family:var(--fd);font-size:var(--2xl);font-weight:600;color:var(--gold);line-height:1;}
+    .hsl{font-size:var(--xs);color:rgba(245,240,232,.5);letter-spacing:.08em;text-transform:uppercase;margin-top:var(--s1);}
+
+    /* SEC LABEL */
+    .slbl{display:inline-flex;align-items:center;gap:var(--s2);font-size:var(--xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:var(--s4);}
+    .slbl::before{content:'';width:24px;height:1px;background:currentColor;}
+
+    /* INTRO */
+    .intro{padding:clamp(var(--s16),8vw,var(--s24)) 0;}
+    .igrid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s16);align-items:center;}
+    .ih{font-family:var(--fd);font-size:var(--3xl);font-weight:400;line-height:1.1;color:var(--navy);}
+    .ih em{font-style:italic;color:var(--gold);}
+    .ib{color:var(--muted);line-height:1.75;}
+    .ib p+p{margin-top:var(--s4);}
+    .kp{display:flex;align-items:flex-start;gap:var(--s4);padding:var(--s5);background:var(--surfo);border-radius:var(--rlg);border:1px solid var(--div);margin-top:var(--s5);}
+    .kpi{flex-shrink:0;color:var(--gold);margin-top:2px;}
+    .kp strong{display:block;font-weight:600;color:var(--txt);margin-bottom:var(--s1);}
+    .kp span{font-size:var(--sm);color:var(--muted);line-height:1.6;}
+
+    /* COMPANIES */
+    .cos{padding:clamp(var(--s16),8vw,var(--s24)) 0;background:var(--navy);}
+    .coh{text-align:center;margin-bottom:var(--s16);}
+    .coh .slbl{color:var(--gold);justify-content:center;}
+    .coh .slbl::before{display:none;}
+    .cot{font-family:var(--fd);font-size:var(--2xl);color:#f5f0e8;font-weight:400;}
+    .cogr{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s6);}
+    .coc{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:var(--r2xl);padding:var(--s8);transition:background var(--tr),border-color var(--tr),transform var(--tr);position:relative;overflow:hidden;}
+    .coc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity var(--tr);}
+    .coc:hover{background:rgba(255,255,255,.07);border-color:rgba(184,134,11,.3);transform:translateY(-4px);}
+    .coc:hover::before{opacity:1;}
+    .ctag{display:inline-block;font-size:var(--xs);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:var(--s4);padding:var(--s1) var(--s3);border-radius:var(--rfull);border:1px solid rgba(184,134,11,.35);}
+    .cn{font-family:var(--fd);font-size:var(--xl);color:#f5f0e8;font-weight:600;margin-bottom:var(--s3);}
+    .cd{font-size:var(--sm);color:rgba(245,240,232,.6);line-height:1.7;margin-bottom:var(--s6);}
+    .cpl{font-size:var(--xs);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,240,232,.35);margin-bottom:var(--s3);}
+    .cp{font-size:var(--sm);color:rgba(245,240,232,.8);line-height:1.65;padding-left:var(--s4);border-left:2px solid var(--gold);}
+    .csrv{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s6);}
+    .chip{font-size:var(--xs);font-weight:500;padding:var(--s1) var(--s3);border-radius:var(--rfull);background:rgba(184,134,11,.15);color:var(--gold);border:1px solid rgba(184,134,11,.25);}
+
+    /* EXPERTISE */
+    .exp{padding:var(--s12) 0;background:var(--navy);}
+    .exin{display:flex;gap:var(--s10);align-items:center;flex-wrap:wrap;justify-content:center;}
+    .exi{display:flex;align-items:center;gap:var(--s3);color:rgba(245,240,232,.5);font-size:var(--sm);letter-spacing:.06em;}
+    .exd{width:5px;height:5px;border-radius:var(--rfull);background:var(--gold);flex-shrink:0;}
+
+    /* OFFER */
+    .offer{padding:clamp(var(--s16),8vw,var(--s24)) 0;}
+    .ohdr{display:grid;grid-template-columns:1fr 1fr;gap:var(--s12);margin-bottom:var(--s16);align-items:end;}
+    .oh{font-family:var(--fd);font-size:var(--2xl);font-weight:400;color:var(--navy);line-height:1.1;}
+    .oh em{font-style:italic;color:var(--gold);}
+    .ol{color:var(--muted);line-height:1.75;}
+    .ogr{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s5);}
+    .oi{padding:var(--s8);background:var(--surf);border-radius:var(--rxl);border:1px solid var(--div);transition:box-shadow var(--tr),transform var(--tr);}
+    .oi:hover{box-shadow:var(--sh-lg);transform:translateY(-3px);}
+    .oi.ft{grid-column:span 2;background:var(--surfo);display:grid;grid-template-columns:1fr 1.5fr;gap:var(--s8);align-items:center;}
+    .onum{font-family:var(--fd);font-size:clamp(4rem,8vw,7rem);font-weight:400;color:var(--div);line-height:1;margin-bottom:var(--s4);}
+    .oit{font-size:var(--lg);font-weight:600;color:var(--navy);margin-bottom:var(--s3);}
+    .oid{font-size:var(--sm);color:var(--muted);line-height:1.7;}
+    .oi ul{list-style:none;margin-top:var(--s3);display:flex;flex-direction:column;gap:var(--s2);}
+    .oi ul li{font-size:var(--sm);color:var(--muted);padding-left:var(--s4);position:relative;}
+    .oi ul li::before{content:'→';position:absolute;left:0;color:var(--gold);font-size:.7em;top:.3em;}
+    .mm{display:flex;align-items:center;gap:var(--s4);padding:var(--s4);background:var(--surf2);border-radius:var(--rlg);border:1px solid var(--div);}
+    .mm+.mm{margin-top:var(--s3);}
+    .mmv{font-family:var(--fd);font-size:var(--xl);font-weight:600;color:var(--gold);min-width:4.5rem;}
+    .mml{font-size:var(--sm);color:var(--muted);line-height:1.4;}
+
+    /* STRATEGY */
+    .str{padding:clamp(var(--s16),8vw,var(--s24)) 0;background:var(--surfo);border-top:1px solid var(--div);border-bottom:1px solid var(--div);}
+    .sh{font-family:var(--fd);font-size:var(--2xl);font-weight:400;color:var(--navy);}
+    .sh em{font-style:italic;color:var(--gold);}
+    .sgr{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s1);margin-top:var(--s12);}
+    .ss{padding:var(--s10);background:var(--surf2);}
+    .ss:first-child{border-radius:var(--rxl) 0 0 var(--rxl);}
+    .ss:last-child{border-radius:0 var(--rxl) var(--rxl) 0;}
+    .sn{font-family:var(--fd);font-size:clamp(3rem,6vw,5rem);font-weight:400;color:var(--div);line-height:1;margin-bottom:var(--s4);}
+    .st{font-size:var(--lg);font-weight:700;color:var(--navy);margin-bottom:var(--s3);}
+    .sd{font-size:var(--sm);color:var(--muted);line-height:1.7;}
+
+    /* CTA */
+    .cta{padding:clamp(var(--s20),10vw,var(--s24)) 0;text-align:center;position:relative;overflow:hidden;}
+    .ctabg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--fd);font-size:clamp(5rem,15vw,14rem);font-weight:700;color:var(--div);opacity:.4;white-space:nowrap;pointer-events:none;user-select:none;z-index:0;letter-spacing:-.02em;}
+    .ctac{position:relative;z-index:1;}
+    .ctah{font-family:var(--fd);font-size:var(--2xl);font-weight:400;color:var(--navy);margin-bottom:var(--s6);line-height:1.1;}
+    .ctah em{font-style:italic;color:var(--gold);}
+    .ctas{font-size:var(--base);color:var(--muted);max-width:52ch;margin-inline:auto;margin-bottom:var(--s10);line-height:1.7;}
+    .ctacs{display:flex;gap:var(--s5);justify-content:center;flex-wrap:wrap;}
+    .cc{display:flex;align-items:center;gap:var(--s4);padding:var(--s5) var(--s8);background:var(--surf);border:1px solid var(--div);border-radius:var(--rxl);font-size:var(--sm);color:var(--txt);font-weight:500;transition:box-shadow var(--tr),transform var(--tr),border-color var(--tr);}
+    .cc:hover{box-shadow:var(--sh-md);transform:translateY(-2px);border-color:var(--gold);}
+    .cc svg{color:var(--gold);flex-shrink:0;}
+    .ctanote{margin-top:var(--s8);font-size:var(--xs);color:var(--faint);letter-spacing:.06em;}
+
+    /* FOOTER */
+    .ftr{padding:var(--s8) 0;background:var(--navy);border-top:1px solid rgba(255,255,255,.06);}
+    .ftrin{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--s4);max-width:var(--cww);margin-inline:auto;padding-inline:var(--s6);}
+    .ftrl{font-family:var(--fd);font-size:var(--base);color:rgba(245,240,232,.42);}
+    .ftrc{font-size:var(--xs);color:rgba(245,240,232,.25);letter-spacing:.06em;}
+
+    @media(max-width:900px){
+      .nav{display:none;}
+      .igrid,.ohdr{grid-template-columns:1fr;gap:var(--s8);}
+      .cogr,.ogr,.sgr{grid-template-columns:1fr;gap:var(--s4);}
+      .oi.ft{grid-column:span 1;grid-template-columns:1fr;}
+      .ss{border-radius:var(--rxl) !important;}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;}}
+  </style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="hi">
+    <div class="logo">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <polygon points="16,3 29,10 29,22 16,29 3,22 3,10" fill="none" stroke="#b8860b" stroke-width="1.5"/>
+        <polygon points="16,8 24,12.5 24,19.5 16,24 8,19.5 8,12.5" fill="none" stroke="rgba(13,27,42,0.5)" stroke-width="1.5"/>
+        <circle cx="16" cy="16" r="2.8" fill="#b8860b"/>
+      </svg>
+      КП · ГК Новард
+    </div>
+    <nav class="nav" aria-label="Навигация">
+      <a href="#companies">Компании</a>
+      <a href="#offer">Услуги</a>
+      <a href="#strategy">Стратегия</a>
+      <a href="#contact">Контакт</a>
+    </nav>
+    <a href="#contact" class="ncta">Связаться</a>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="htitle">
+  <div class="hbg" role="presentation"></div>
+  <div class="hgr" role="presentation"></div>
+  <div class="hc">
+    <p class="eyebrow">Коммерческое предложение · Апрель 2026</p>
+    <h1 class="htitle" id="htitle">Ваш эксперт внутри <em>экосистемы</em></h1>
+    <p class="hsub">Предложение о подрядном сотрудничестве для ГК «Новард» — информационный консалтинг, контент-стратегия и туристическая экспертиза для трёх брендов группы.</p>
+    <div class="hbtn">
+      <a href="#offer" class="bp">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        Смотреть предложение
+      </a>
+      <a href="#contact" class="bo">Связаться напрямую</a>
+    </div>
+    <div class="hstats">
+      <div><div class="hsn">3</div><div class="hsl">Бренда группы</div></div>
+      <div><div class="hsn">30+</div><div class="hsl">Лет ГК «Новард»</div></div>
+      <div><div class="hsn">1</div><div class="hsl">Экосистема</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="intro" id="about">
+  <div class="ctr">
+    <div class="igrid fade-in">
+      <div>
+        <p class="slbl">Ключевой инсайт</p>
+        <h2 class="ih">BARNES, City21 и EKONIKA — <em>одна</em> экосистема</h2>
+      </div>
+      <div>
+        <div class="ib">
+          <p>Все три бренда входят в ГК «Новард» — диверсифицированный холдинг с 30-летней историей. Один подрядчик, понимающий стратегию группы целиком, стоит значительно больше, чем три разрозненных исполнителя.</p>
+          <p>Я предлагаю войти как эксперт, который видит синергию между сегментами — элитная недвижимость, девелопмент, fashion — и умеет создавать контент и стратегии, усиливающие каждый бренд.</p>
+        </div>
+        <div class="kp">
+          <div class="kpi">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <strong>Уникальная комбинация</strong>
+            <span>Туристическая экспертиза + проектный менеджмент (RACI, CJM) + цифровые коммуникации — то, чего нет у типичного маркетингового подрядчика.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cos" id="companies">
+  <div class="ctrw">
+    <div class="coh fade-in">
+      <p class="slbl" style="justify-content:center;">Три точки входа</p>
+      <h2 class="cot">Анализ каждого бренда</h2>
+    </div>
+    <div class="cogr">
+      <article class="coc fade-in">
+        <div class="ctag">Элитная недвижимость</div>
+        <h3 class="cn">BARNES Moscow</h3>
+        <p class="cd">Международное агентство элитной недвижимости. 130+ офисов в 20+ странах, 150 000 клиентов. В Москве с 2019 года. Помимо сделок: арт-консалтинг, BARNES Business Club, рейтинг BARNES City Index.</p>
+        <div class="cpl">Ключевые потребности</div>
+        <p class="cp">Экспертный контент о курортной недвижимости. Аналитика дестинаций (Сочи, Алтай, Архыз) как инвестиций. Event-концепции для Business Club. Digital-продвижение.</p>
+        <div class="csrv">
+          <span class="chip">Контент-маркетинг</span>
+          <span class="chip">Туристическая аналитика</span>
+          <span class="chip">Event-консалтинг</span>
+          <span class="chip">SEO / Digital</span>
+        </div>
+      </article>
+      <article class="coc fade-in">
+        <div class="ctag">Девелопмент</div>
+        <h3 class="cn">City21</h3>
+        <p class="cd">Девелопер полного цикла с 1997 года. Свыше 1,5 млн кв. м в Москве и Подмосковье. Формат «Миниполис» — жилые кварталы со встроенной инфраструктурой. Лауреат Urban Awards.</p>
+        <div class="cpl">Ключевые потребности</div>
+        <p class="cp">Community-маркетинг и lifestyle-контент о жизни в миниполисах. ESG-коммуникации. B2B-презентации для земельных партнёров.</p>
+        <div class="csrv">
+          <span class="chip">Community-маркетинг</span>
+          <span class="chip">ESG-коммуникации</span>
+          <span class="chip">B2B-материалы</span>
+          <span class="chip">PR-поддержка</span>
+        </div>
+      </article>
+      <article class="coc fade-in">
+        <div class="ctag">Fashion-ритейл</div>
+        <h3 class="cn">EKONIKA</h3>
+        <p class="cd">Ведущий российский бренд женской обуви с 1992 года. Ребрендинг 2023 года: выручка +26,8%, прибыль +133%. Активный омниканал, Telegram-канал, новый суббренд PORTAL.</p>
+        <div class="cpl">Ключевые потребности</div>
+        <p class="cp">Аудит клиентского пути (CJM) в омниканале. Контент-стратегия для Telegram. Исследования рынка и потребительских трендов в fashion.</p>
+        <div class="csrv">
+          <span class="chip">CJM-аудит</span>
+          <span class="chip">Telegram-стратегия</span>
+          <span class="chip">Исследования рынка</span>
+          <span class="chip">Контент-план</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="exp">
+  <div class="exin">
+    <div class="exi"><span class="exd"></span>Туризм и гостеприимство</div>
+    <div class="exi"><span class="exd"></span>Проектный менеджмент</div>
+    <div class="exi"><span class="exd"></span>Регуляторная среда</div>
+    <div class="exi"><span class="exd"></span>Цифровые коммуникации</div>
+    <div class="exi"><span class="exd"></span>Контент-стратегия</div>
+    <div class="exi"><span class="exd"></span>Клиентский опыт (CJM)</div>
+    <div class="exi"><span class="exd"></span>B2B-аналитика</div>
+  </div>
+</div>
+
+<section class="offer" id="offer">
+  <div class="ctrw">
+    <div class="ohdr fade-in">
+      <div>
+        <p class="slbl">Мои услуги</p>
+        <h2 class="oh">Чем я могу быть <em>полезен</em></h2>
+      </div>
+      <p class="ol">Каждая услуга — конкретный измеримый результат для одного или нескольких брендов группы. Формат гибкий: разовый проект, ретейнер или долгосрочное партнёрство.</p>
+    </div>
+    <div class="ogr">
+      <div class="oi ft fade-in">
+        <div>
+          <div class="onum">01</div>
+          <h3 class="oit">Туристическо-инвестиционный консалтинг</h3>
+          <p class="oid">Аналитические обзоры курортных дестинаций России как объектов инвестиций в недвижимость. Материалы для BARNES Moscow, инвестиционные меморандумы, VIP-туристические программы.</p>
+          <ul>
+            <li>Дестинации: Сочи, Алтай, Архыз, Карелия, Байкал</li>
+            <li>Сравнение доходности курортной vs. городской недвижимости</li>
+            <li>Тренды въездного туризма и влияние на рынок</li>
+            <li>Кастомные маршруты для HNW-клиентов BARNES</li>
+          </ul>
+        </div>
+        <div>
+          <div class="mm">
+            <div class="mmv">+80%</div>
+            <div class="mml">Рост входящего трафика при комплексном digital-подходе (кейс BARNES Moscow)</div>
+          </div>
+          <div class="mm">
+            <div class="mmv">+27%</div>
+            <div class="mml">Рост выручки EKONIKA после ребрендинга и смены контент-стратегии</div>
+          </div>
+          <div class="mm">
+            <div class="mmv">1,5M+</div>
+            <div class="mml">Кв. м жилья City21 — аудитория для lifestyle и community-маркетинга</div>
+          </div>
+        </div>
+      </div>
+      <div class="oi fade-in">
+        <div class="onum">02</div>
+        <h3 class="oit">Контент-стратегия и редакционный план</h3>
+        <p class="oid">Редакционная политика, контент-план на квартал, экспертные материалы для блогов, соцсетей и email-рассылок. Под конкретный бренд или для всей группы.</p>
+        <ul>
+          <li>Аналитика и обзоры рынка для BARNES</li>
+          <li>Lifestyle-истории жителей для City21</li>
+          <li>Fashion-тренды и стилистические гиды для EKONIKA</li>
+        </ul>
+      </div>
+      <div class="oi fade-in">
+        <div class="onum">03</div>
+        <h3 class="oit">CJM-аудит и клиентский опыт</h3>
+        <p class="oid">Анализ клиентского пути от первого касания до повторной сделки/покупки. Выявление точек трения, рекомендации по сервису. Методология: RACI, CJM, сервисный дизайн.</p>
+        <ul>
+          <li>Омниканальный маршрут покупателя EKONIKA</li>
+          <li>Путь клиента BARNES (онлайн → показ → сделка)</li>
+          <li>Customer journey жителя миниполиса City21</li>
+        </ul>
+      </div>
+      <div class="oi fade-in">
+        <div class="onum">04</div>
+        <h3 class="oit">Проектное управление и координация</h3>
+        <p class="oid">Управление маркетинговыми проектами: от ТЗ до приёмки. Координация подрядчиков, ведение документации, конкурсные заявки на отраслевые премии.</p>
+        <ul>
+          <li>Запуск digital-продуктов и лендингов</li>
+          <li>Event-концепции для BARNES Business Club</li>
+          <li>Заявки на Urban Awards, European Property Awards</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="str" id="strategy">
+  <div class="ctrw">
+    <div style="text-align:center;" class="fade-in">
+      <p class="slbl" style="justify-content:center;">Дорожная карта</p>
+      <h2 class="sh">Три шага к <em>долгосрочному</em> партнёрству</h2>
+    </div>
+    <div class="sgr fade-in">
+      <div class="ss">
+        <div class="sn">01</div>
+        <h3 class="st">Демо-продукт</h3>
+        <p class="sd">Подготовка готового аналитического обзора по курортной недвижимости или CJM-аудита одного из брендов. Бесплатно или по минимальной стоимости — реальная ценность без риска для заказчика.</p>
+      </div>
+      <div class="ss">
+        <div class="sn">02</div>
+        <h3 class="st">Первый проект</h3>
+        <p class="sd">Вхождение через наиболее релевантный бренд (рекомендуется BARNES Moscow) с конкретными KPI: рост трафика, охват публикаций, лиды с мероприятий или качество аналитики.</p>
+      </div>
+      <div class="ss">
+        <div class="sn">03</div>
+        <h3 class="st">Экосистемный партнёр</h3>
+        <p class="sd">Масштабирование на всю группу «Новард». Позиционирование как кросс-брендовый консультант, видящий синергии между BARNES, City21 и EKONIKA. Единый ретейнер с холдингом.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="ctabg" aria-hidden="true">НОВАРД</div>
+  <div class="ctac ctr">
+    <p class="slbl" style="justify-content:center;margin-bottom:1.5rem;">Следующий шаг</p>
+    <h2 class="ctah">Готов начать с <em>демо-материала</em><br>уже на этой неделе</h2>
+    <p class="ctas">Предлагаю встретиться или созвониться — обсудить, с какого из брендов начать и в каком формате сотрудничество будет наиболее удобным для вас.</p>
+    <div class="ctacs">
+      <a href="mailto:your@email.com" class="cc">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <div><div style="font-size:.75rem;color:#6b5f4e;margin-bottom:2px;">Email</div>your@email.com</div>
+      </a>
+      <a href="https://t.me/yourhandle" target="_blank" rel="noopener noreferrer" class="cc">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        <div><div style="font-size:.75rem;color:#6b5f4e;margin-bottom:2px;">Telegram</div>@yourhandle</div>
+      </a>
+      <a href="tel:+79001234567" class="cc">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 0116 2h3a2 2 0 012 2.18z"/></svg>
+        <div><div style="font-size:.75rem;color:#6b5f4e;margin-bottom:2px;">Телефон</div>+7 (900) 123-45-67</div>
+      </a>
+    </div>
+    <p class="ctanote">Москва · Апрель 2026 · Конфиденциально</p>
+  </div>
+</section>
+
+<footer class="ftr">
+  <div class="ftrin">
+    <div class="ftrl">КП · ГК Новард · 2026</div>
+    <div class="ftrc">Коммерческое предложение подготовлено персонально для руководства ГК «Новард»</div>
+  </div>
+</footer>
+
+<script>
+  var h=document.getElementById('hdr');
+  window.addEventListener('scroll',function(){h.classList.toggle('on',window.scrollY>40);},{passive:true});
+</script>
+</body>
+</html>
